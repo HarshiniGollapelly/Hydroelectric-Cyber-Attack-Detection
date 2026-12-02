@@ -109,6 +109,29 @@ The following table presents the experimental results obtained on the test datas
 | Frontend | HTML, CSS, JavaScript |
 | Development Tools | Jupyter Notebook, VS Code |
 
+
+## 🖥️ Dashboard Screenshots
+
+The project includes an interactive dashboard for dataset analysis, cyberattack prediction, model comparison, explainability, and security recommendations.
+
+### 1. Dashboard Overview
+![Dashboard Overview](screenshots/input.png)
+
+### 2. Model Performance Comparison and TOPSIS Ranking
+![Model Performance and TOPSIS Ranking](screenshots/input2.png)
+
+### 3. Analysis Summary
+![Analysis Summary](screenshots/input3.png)
+
+### 4. SHAP Feature Importance
+![SHAP Top 20 Features](screenshots/input4.png)
+
+### 5. RAG-Based Security Recommendations
+![RAG Security Recommendations](screenshots/input5.png)
+
+### 6. Recommendations and Deployment Configuration
+![Recommendations and Deployment Configuration](screenshots/input6.png)
+
 ## 📂 Project Structure
 
 ```text
