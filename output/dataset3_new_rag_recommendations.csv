@@ -1,0 +1,15 @@
+category,condition,recommendation,severity,retrieval_score
+Current,Abnormal current variation,Verify AC current against expected operating limits and inspect for abnormal load or equipment behavior.,Medium,3.5421841015881266
+Capacity,Active power capacity anomaly,Compare active power with the expected maximum capability and investigate unexpected excursions.,Medium,2.6248015873015875
+Capacity,Current rating anomaly,Compare measured current with the rated current limit and inspect protection status for abnormal conditions.,High,2.6248015873015875
+Capacity,Apparent power capacity anomaly,Compare apparent power with equipment capacity limits and investigate unexpected excursions.,Medium,2.6248015873015875
+Capacity,Reactive power injection anomaly,Verify reactive-power injection limits and inspect reactive-power control behavior.,Medium,2.6248015873015875
+Capacity,Reactive power capacity anomaly,Verify reactive-power capability settings and compare the observed operating condition with expected limits.,Medium,2.6248015873015875
+Capacity,Reactive power injection rating anomaly,Verify reactive power against the rated injection capability and inspect reactive-power control behavior.,Medium,2.6248015873015875
+Capacity,Active power rating anomaly,Verify active power against the rated limit and inspect the associated equipment operating state.,High,2.6248015873015875
+Power,Abnormal apparent power,Compare apparent power with expected operating limits and inspect the associated electrical measurements.,Medium,2.4310045948203847
+ReactivePower,Abnormal reactive power,Verify reactive power against expected operating limits and inspect voltage and reactive-power control behavior.,Medium,1.6714285714285715
+Power,Abnormal active power,Verify active power against the expected operating state and investigate unexpected changes.,Medium,0.6754329004329004
+Temperature,Abnormal transformer temperature,Inspect transformer temperature and cooling conditions and verify transformer operating limits.,High,0.07692307692307693
+Control,Reactive power control anomaly,Verify reactive-power control settings and confirm that configured control behavior matches the expected operating mode.,High,0.07142857142857142
+Current,Abnormal phase measurement,Inspect the corresponding phase measurements and verify equipment operating conditions.,Medium,0.05263157894736842

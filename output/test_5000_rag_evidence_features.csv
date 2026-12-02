@@ -1,0 +1,41 @@
+Feature,category,keyword,condition,retrieval_score
+dermeasureac[0].vl2l3,Voltage,VL2L3,Abnormal voltage variation,0.06666666666666667
+dermeasureac[0].vl3l1,Voltage,VL3L1,Abnormal voltage variation,0.3333333333333333
+dermeasureac[0].vl1l2,Voltage,VL1L2,Abnormal voltage variation,0.0625
+derctlac[0].pfwinj.ext,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].vl3l1,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].w,Current,A,Abnormal current variation,2.902250935339171
+derctlac[0].pfwinjena,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].var,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].varl1,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].varl3,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].varl2,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].va,Current,A,Abnormal current variation,2.902250935339171
+dervoltvar[0].crv[1].pt[1].v,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].lnv,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].vl2,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].vl2l3,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].vl1l2,Current,A,Abnormal current variation,2.902250935339171
+dermeasureac[0].pfl2,Current,A,Abnormal current variation,2.902250935339171
+derctlac[0].pfwinj.pf,Current,A,Abnormal current variation,2.902250935339171
+dervoltvar[0].crv[1].vrefautoena,Current,A,Abnormal current variation,2.902250935339171
+derctlac[0].pfwinj.ext,Power,W,Abnormal active power,1.5055555555555555
+dermeasureac[0].w,Power,W,Abnormal active power,1.5055555555555555
+derctlac[0].pfwinjena,Power,W,Abnormal active power,1.5055555555555555
+derctlac[0].pfwinj.pf,Power,W,Abnormal active power,1.5055555555555555
+dermeasureac[0].var,Power,VA,Abnormal apparent power,0.7270202020202021
+dermeasureac[0].varl1,Power,VA,Abnormal apparent power,0.7270202020202021
+dermeasureac[0].varl3,Power,VA,Abnormal apparent power,0.7270202020202021
+dermeasureac[0].varl2,Power,VA,Abnormal apparent power,0.7270202020202021
+dermeasureac[0].va,Power,VA,Abnormal apparent power,0.7270202020202021
+dervoltvar[0].crv[1].pt[1].v,Power,VA,Abnormal apparent power,0.7270202020202021
+dervoltvar[0].crv[1].vrefautoena,Power,VA,Abnormal apparent power,0.7270202020202021
+dermeasureac[0].var,ReactivePower,Var,Abnormal reactive power,0.6361111111111112
+dermeasureac[0].varl1,ReactivePower,Var,Abnormal reactive power,0.6361111111111112
+dermeasureac[0].varl3,ReactivePower,Var,Abnormal reactive power,0.6361111111111112
+dermeasureac[0].varl2,ReactivePower,Var,Abnormal reactive power,0.6361111111111112
+dervoltvar[0].crv[1].pt[1].v,ReactivePower,Var,Abnormal reactive power,0.6361111111111112
+dervoltvar[0].crv[1].vrefautoena,ReactivePower,Var,Abnormal reactive power,0.6361111111111112
+id,Capacity,VAMax,Apparent power capacity anomaly,0.05263157894736842
+id,Capacity,WMax,Active power capacity anomaly,0.05263157894736842
+id,Communication,PrtTyp,Communication/protocol anomaly,0.05263157894736842

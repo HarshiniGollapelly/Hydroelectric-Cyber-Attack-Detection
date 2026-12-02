@@ -1,0 +1,11 @@
+category,condition,recommendation,severity,retrieval_score
+Current,Abnormal current variation,Verify AC current against expected operating limits and inspect for abnormal load or equipment behavior.,Medium,2.902250935339171
+Power,Abnormal active power,Verify active power against the expected operating state and investigate unexpected changes.,Medium,1.5055555555555555
+Power,Abnormal apparent power,Compare apparent power with expected operating limits and inspect the associated electrical measurements.,Medium,0.7270202020202021
+ReactivePower,Abnormal reactive power,Verify reactive power against expected operating limits and inspect voltage and reactive-power control behavior.,Medium,0.6361111111111112
+Voltage,Abnormal voltage variation,Verify VL3L1 against expected operating limits and inspect the associated electrical measurement and protection status.,Medium,0.3333333333333333
+Voltage,Abnormal voltage variation,Verify VL2L3 against expected operating limits and inspect the associated electrical measurement and protection status.,Medium,0.06666666666666667
+Voltage,Abnormal voltage variation,Verify VL1L2 against expected operating limits and inspect the associated electrical measurement and protection status.,Medium,0.0625
+Capacity,Apparent power capacity anomaly,Compare apparent power with equipment capacity limits and investigate unexpected excursions.,Medium,0.05263157894736842
+Capacity,Active power capacity anomaly,Compare active power with the expected maximum capability and investigate unexpected excursions.,Medium,0.05263157894736842
+Communication,Communication/protocol anomaly,Verify the communication protocol configuration and inspect communication logs for unexpected changes or errors.,High,0.05263157894736842

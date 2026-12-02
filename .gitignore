@@ -1,0 +1,23 @@
+
+# Large datasets
+data/Dataset__1.xlsx
+*.xlsx
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+# Large datasets
+data/dataset2_100k.csv
+data/processed/cleaned_dataset.csv
+data/processed/cleaned_dataset_v2.csv
+data/processed/raw_dataset.csv

@@ -1,0 +1,6 @@
+recommendation_id,recommendation
+1,Verify reactive-power capability settings and compare the observed operating condition with expected limits.
+2,Verify reactive-power injection limits and inspect reactive-power control behavior.
+3,Compare apparent power with equipment capacity limits and investigate unexpected excursions.
+4,Verify active power against the expected operating state and investigate unexpected changes.
+5,Compare apparent power with expected operating limits and inspect the associated electrical measurements.

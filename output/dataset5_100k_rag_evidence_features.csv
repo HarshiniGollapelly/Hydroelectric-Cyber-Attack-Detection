@@ -1,0 +1,84 @@
+Feature,category,keyword,condition,retrieval_score
+dermeasureac[0].va,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].w,Current,A,Abnormal current variation,3.597739657143682
+dercapacity[0].varmaxinj,Current,A,Abnormal current variation,3.597739657143682
+dercapacity[0].vamax,Current,A,Abnormal current variation,3.597739657143682
+dercapacity[0].varmaxabs,Current,A,Abnormal current variation,3.597739657143682
+dercapacity[0].wmax,Current,A,Abnormal current variation,3.597739657143682
+dercapacity[0].amaxrtg,Current,A,Abnormal current variation,3.597739657143682
+dercapacity[0].wmaxrtg,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].val2,Current,A,Abnormal current variation,3.597739657143682
+dermeasuredc[0].dca_sf,Current,A,Abnormal current variation,3.597739657143682
+dermeasuredc[0].prt[0].dcw,Current,A,Abnormal current variation,3.597739657143682
+dermeasuredc[0].prt[1].dcw,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].val1,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].val3,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].wl3,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].wl1,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].wl2,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].al1,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].al3,Current,A,Abnormal current variation,3.597739657143682
+dermeasuredc[0].dcw_sf,Current,A,Abnormal current variation,3.597739657143682
+dermeasureac[0].val1,Current,AL1,Abnormal phase current,0.13247863247863248
+dermeasureac[0].al1,Current,AL1,Abnormal phase current,0.13247863247863248
+dermeasureac[0].val3,Current,VAL3,Abnormal phase measurement,0.07142857142857142
+dermeasureac[0].w,Power,W,Abnormal active power,1.2038992869875225
+dercapacity[0].wmax,Power,W,Abnormal active power,1.2038992869875225
+dercapacity[0].wmaxrtg,Power,W,Abnormal active power,1.2038992869875225
+dermeasuredc[0].prt[0].dcw,Power,W,Abnormal active power,1.2038992869875225
+dermeasuredc[0].prt[1].dcw,Power,W,Abnormal active power,1.2038992869875225
+dermeasureac[0].wl3,Power,W,Abnormal active power,1.2038992869875225
+dermeasureac[0].wl1,Power,W,Abnormal active power,1.2038992869875225
+dermeasureac[0].wl2,Power,W,Abnormal active power,1.2038992869875225
+dermeasuredc[0].dcw_sf,Power,W,Abnormal active power,1.2038992869875225
+dermeasureac[0].va,Power,VA,Abnormal apparent power,2.0427960927960926
+dercapacity[0].varmaxinj,Power,VA,Abnormal apparent power,2.0427960927960926
+dercapacity[0].vamax,Power,VA,Abnormal apparent power,2.0427960927960926
+dercapacity[0].varmaxabs,Power,VA,Abnormal apparent power,2.0427960927960926
+dermeasureac[0].val2,Power,VA,Abnormal apparent power,2.0427960927960926
+dermeasureac[0].val1,Power,VA,Abnormal apparent power,2.0427960927960926
+dermeasureac[0].val3,Power,VA,Abnormal apparent power,2.0427960927960926
+dercapacity[0].varmaxinj,ReactivePower,Var,Abnormal reactive power,0.5333333333333333
+dercapacity[0].varmaxabs,ReactivePower,Var,Abnormal reactive power,0.5333333333333333
+dercapacity[0].varmaxinj,Capacity,VarMaxAbs,Reactive power capacity anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,VarMaxAbs,Reactive power capacity anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,VarMaxAbs,Reactive power capacity anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,VarMaxAbs,Reactive power capacity anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,VarMaxAbs,Reactive power capacity anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,VarMaxAbs,Reactive power capacity anomaly,1.2178571428571427
+dercapacity[0].varmaxinj,Capacity,VarMaxInj,Reactive power injection anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,VarMaxInj,Reactive power injection anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,VarMaxInj,Reactive power injection anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,VarMaxInj,Reactive power injection anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,VarMaxInj,Reactive power injection anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,VarMaxInj,Reactive power injection anomaly,1.2178571428571427
+dercapacity[0].varmaxinj,Capacity,VAMax,Apparent power capacity anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,VAMax,Apparent power capacity anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,VAMax,Apparent power capacity anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,VAMax,Apparent power capacity anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,VAMax,Apparent power capacity anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,VAMax,Apparent power capacity anomaly,1.2178571428571427
+dercapacity[0].varmaxinj,Capacity,AMaxRtg,Current rating anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,AMaxRtg,Current rating anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,AMaxRtg,Current rating anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,AMaxRtg,Current rating anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,AMaxRtg,Current rating anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,AMaxRtg,Current rating anomaly,1.2178571428571427
+dercapacity[0].varmaxinj,Capacity,WMax,Active power capacity anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,WMax,Active power capacity anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,WMax,Active power capacity anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,WMax,Active power capacity anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,WMax,Active power capacity anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,WMax,Active power capacity anomaly,1.2178571428571427
+dercapacity[0].varmaxinj,Capacity,WMaxRtg,Active power rating anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,WMaxRtg,Active power rating anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,WMaxRtg,Active power rating anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,WMaxRtg,Active power rating anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,WMaxRtg,Active power rating anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,WMaxRtg,Active power rating anomaly,1.2178571428571427
+dercapacity[0].varmaxinj,Capacity,VarMaxInjRtg,Reactive power injection rating anomaly,1.2178571428571427
+dercapacity[0].vamax,Capacity,VarMaxInjRtg,Reactive power injection rating anomaly,1.2178571428571427
+dercapacity[0].varmaxabs,Capacity,VarMaxInjRtg,Reactive power injection rating anomaly,1.2178571428571427
+dercapacity[0].wmax,Capacity,VarMaxInjRtg,Reactive power injection rating anomaly,1.2178571428571427
+dercapacity[0].amaxrtg,Capacity,VarMaxInjRtg,Reactive power injection rating anomaly,1.2178571428571427
+dercapacity[0].wmaxrtg,Capacity,VarMaxInjRtg,Reactive power injection rating anomaly,1.2178571428571427

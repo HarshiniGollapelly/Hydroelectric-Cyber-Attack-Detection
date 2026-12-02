@@ -1,0 +1,14 @@
+category,condition,recommendation,severity,retrieval_score
+Current,Abnormal current variation,Verify AC current against expected operating limits and inspect for abnormal load or equipment behavior.,Medium,3.4171841015881266
+Power,Abnormal apparent power,Compare apparent power with expected operating limits and inspect the associated electrical measurements.,Medium,1.6178321678321677
+Power,Abnormal active power,Verify active power against the expected operating state and investigate unexpected changes.,Medium,1.573861737677527
+Capacity,Reactive power injection anomaly,Verify reactive-power injection limits and inspect reactive-power control behavior.,Medium,1.1428571428571428
+Capacity,Reactive power capacity anomaly,Verify reactive-power capability settings and compare the observed operating condition with expected limits.,Medium,1.1428571428571428
+Capacity,Active power rating anomaly,Verify active power against the rated limit and inspect the associated equipment operating state.,High,1.1428571428571428
+Capacity,Active power capacity anomaly,Compare active power with the expected maximum capability and investigate unexpected excursions.,Medium,1.1428571428571428
+Capacity,Apparent power capacity anomaly,Compare apparent power with equipment capacity limits and investigate unexpected excursions.,Medium,1.1428571428571428
+Capacity,Current rating anomaly,Compare measured current with the rated current limit and inspect protection status for abnormal conditions.,High,1.1428571428571428
+Capacity,Reactive power injection rating anomaly,Verify reactive power against the rated injection capability and inspect reactive-power control behavior.,Medium,1.1428571428571428
+ReactivePower,Abnormal reactive power,Verify reactive power against expected operating limits and inspect voltage and reactive-power control behavior.,Medium,0.5269230769230769
+Current,Abnormal phase current,Check phase current balance and verify the associated electrical equipment and protection status.,Medium,0.12549019607843137
+Current,Abnormal phase measurement,Inspect the corresponding phase measurements and verify equipment operating conditions.,Medium,0.1

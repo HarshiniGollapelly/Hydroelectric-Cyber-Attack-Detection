@@ -1,0 +1,857 @@
+
+
+===== CELL 0 =====
+import pandas as pd
+import numpy as np
+
+print("Python environment working!")
+print("Pandas:", pd.__version__)
+print("NumPy:", np.__version__)
+
+===== CELL 1 =====
+import pandas as pd
+import os
+
+dataset_path = "../data/processed/raw_dataset.csv"
+
+print("CSV exists:", os.path.exists(dataset_path))
+
+df = pd.read_csv(dataset_path)
+
+print("Dataset shape:", df.shape)
+print("\nFirst 5 rows:")
+display(df.head())
+
+===== CELL 2 =====
+import pandas as pd
+import os
+
+cleaned_path = "../data/processed/cleaned_dataset.csv"
+
+print("Cleaned dataset exists:", os.path.exists(cleaned_path))
+
+cleaned_df = pd.read_csv(cleaned_path)
+
+print("Cleaned dataset shape:", cleaned_df.shape)
+print("\nColumns:", len(cleaned_df.columns))
+print("\nFirst 5 rows:")
+display(cleaned_df.head())
+
+print("\nLast column:", cleaned_df.columns[-1])
+
+===== CELL 3 =====
+print("Dataset shape:", cleaned_df.shape)
+
+print("\nLabel distribution:")
+print(cleaned_df["Label"].value_counts())
+
+print("\nMissing values:")
+print(cleaned_df.isnull().sum().sum())
+
+print("\nData types:")
+print(cleaned_df.dtypes.value_counts())
+
+===== CELL 4 =====
+# Separate features and target
+X = cleaned_df.drop(columns=["Label"])
+y = cleaned_df["Label"]
+
+print("X shape:", X.shape)
+print("y shape:", y.shape)
+
+print("\nTarget values:")
+print(y.value_counts())
+
+print("\nFeature data types:")
+print(X.dtypes.value_counts())
+
+===== CELL 5 =====
+from sklearn.model_selection import train_test_split
+
+# First: 80% training, 20% temporary
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y
+)
+
+# Second: split the temporary 20% equally
+# → 10% validation + 10% test
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp,
+    y_temp,
+    test_size=0.50,
+    random_state=42,
+    stratify=y_temp
+)
+
+print("Training:", X_train.shape, y_train.shape)
+print("Validation:", X_val.shape, y_val.shape)
+print("Testing:", X_test.shape, y_test.shape)
+
+print("\nTraining labels:")
+print(y_train.value_counts().sort_index())
+
+print("\nValidation labels:")
+print(y_val.value_counts().sort_index())
+
+print("\nTesting labels:")
+print(y_test.value_counts().sort_index())
+
+===== CELL 6 =====
+from sklearn.preprocessing import StandardScaler
+
+# Create scaler
+scaler = StandardScaler()
+
+# Fit ONLY on training data
+X_train_scaled = scaler.fit_transform(X_train)
+
+# Transform validation and test using the same scaler
+X_val_scaled = scaler.transform(X_val)
+X_test_scaled = scaler.transform(X_test)
+
+print("X_train_scaled:", X_train_scaled.shape)
+print("X_val_scaled:", X_val_scaled.shape)
+print("X_test_scaled:", X_test_scaled.shape)
+
+print("\nTraining mean (first 5 features):")
+print(X_train_scaled[:, :5].mean(axis=0))
+
+print("\nTraining std (first 5 features):")
+print(X_train_scaled[:, :5].std(axis=0))
+
+===== CELL 7 =====
+# Reshape for LSTM / GRU
+X_train_seq = X_train_scaled.reshape(X_train_scaled.shape[0], 1, X_train_scaled.shape[1])
+X_val_seq = X_val_scaled.reshape(X_val_scaled.shape[0], 1, X_val_scaled.shape[1])
+X_test_seq = X_test_scaled.reshape(X_test_scaled.shape[0], 1, X_test_scaled.shape[1])
+
+print("LSTM/GRU input shapes:")
+print("X_train_seq:", X_train_seq.shape)
+print("X_val_seq:  ", X_val_seq.shape)
+print("X_test_seq: ", X_test_seq.shape)
+
+===== CELL 8 =====
+
+
+===== CELL 9 =====
+import pandas as pd
+import numpy as np
+import os
+
+# Raw dataset path
+raw_path = "../data/processed/raw_dataset.csv"
+
+print("Raw dataset exists:", os.path.exists(raw_path))
+
+df = pd.read_csv(raw_path)
+
+print("Raw dataset shape:", df.shape)
+print("\nFirst 5 rows:")
+display(df.head())
+
+===== CELL 10 =====
+# ============================================================
+# RAW DATASET DIAGNOSTIC
+# ============================================================
+
+print("========== BASIC INFORMATION ==========")
+print("Shape:", df.shape)
+
+print("\n========== TARGET ==========")
+print("Label column exists:", "Label" in df.columns)
+print("\nLabel distribution:")
+print(df["Label"].value_counts(dropna=False))
+
+print("\n========== MISSING VALUES ==========")
+total_missing = df.isnull().sum().sum()
+print("Total missing values:", total_missing)
+
+print("\nColumns with missing values:")
+missing_cols = df.isnull().sum()
+missing_cols = missing_cols[missing_cols > 0].sort_values(ascending=False)
+print("Number of columns with missing values:", len(missing_cols))
+display(missing_cols.head(30))
+
+print("\n========== DUPLICATES ==========")
+print("Duplicate rows:", df.duplicated().sum())
+
+print("\n========== DATA TYPES ==========")
+print(df.dtypes.value_counts())
+
+print("\n========== NON-NUMERIC COLUMNS ==========")
+non_numeric_cols = df.drop(columns=["Label"]).select_dtypes(
+    exclude=[np.number]
+).columns
+
+print("Number of non-numeric feature columns:", len(non_numeric_cols))
+print("\nNon-numeric columns:")
+print(list(non_numeric_cols))
+
+print("\n========== UNIQUE VALUES ==========")
+print("Total columns:", len(df.columns))
+print("Unique Label values:", df["Label"].unique())
+
+===== CELL 11 =====
+# ============================================================
+# DETAILED PREPROCESSING ANALYSIS
+# ============================================================
+
+# 1. Columns that are completely missing
+all_missing = df.isnull().all()
+
+print("========== COMPLETELY EMPTY COLUMNS ==========")
+print("Number of completely empty columns:", all_missing.sum())
+
+# 2. Columns with more than 95% missing values
+missing_percent = df.isnull().mean() * 100
+
+print("\n========== HIGH MISSINGNESS ==========")
+print("Columns with >95% missing:", (missing_percent > 95).sum())
+print("Columns with >90% missing:", (missing_percent > 90).sum())
+print("Columns with >50% missing:", (missing_percent > 50).sum())
+
+# 3. Non-numeric columns
+non_numeric = df.drop(columns=["Label"]).select_dtypes(
+    exclude=[np.number]
+).columns
+
+print("\n========== NON-NUMERIC ==========")
+print("Number of non-numeric columns:", len(non_numeric))
+print("Non-numeric columns:")
+for col in non_numeric:
+    print(" -", col)
+
+# 4. Duplicate rows
+print("\n========== DUPLICATES ==========")
+print("Duplicate rows:", df.duplicated().sum())
+
+# 5. Id information
+print("\n========== ID COLUMN ==========")
+if "Id" in df.columns:
+    print("Id exists: YES")
+    print("Unique Id values:", df["Id"].nunique())
+    print("Total rows:", len(df))
+    print("Is Id completely unique:", df["Id"].nunique() == len(df))
+else:
+    print("Id exists: NO")
+
+# 6. Constant columns
+print("\n========== CONSTANT COLUMNS ==========")
+feature_df = df.drop(columns=["Label"])
+constant_cols = feature_df.nunique(dropna=False) <= 1
+
+print("Number of constant feature columns:", constant_cols.sum())
+
+# 7. Summary
+print("\n========== SUMMARY ==========")
+print("Original shape:", df.shape)
+print("Label classes:", df["Label"].nunique())
+print("Missing values:", df.isnull().sum().sum())
+
+===== CELL 12 =====
+# ============================================================
+# INSPECT COLUMNS AFTER HIGH-MISSINGNESS ANALYSIS
+# ============================================================
+
+# Columns with <= 95% missing values
+remaining_cols = df.columns[
+    df.isnull().mean() <= 0.95
+]
+
+remaining_df = df[remaining_cols]
+
+print("Columns remaining after removing >95% missing:")
+print(len(remaining_cols))
+
+print("\nShape if >95% missing columns are removed:")
+print(remaining_df.shape)
+
+
+# ------------------------------------------------------------
+# NON-NUMERIC COLUMN DETAILS
+# ------------------------------------------------------------
+
+non_numeric_remaining = remaining_df.select_dtypes(
+    exclude=[np.number]
+).columns
+
+print("\n========== NON-NUMERIC COLUMN DETAILS ==========")
+
+for col in non_numeric_remaining:
+    print("\nColumn:", col)
+    print("Missing:", remaining_df[col].isna().sum())
+    print("Unique values:", remaining_df[col].nunique(dropna=True))
+    print("Values:")
+    print(remaining_df[col].value_counts(dropna=False).head(10))
+
+
+# ------------------------------------------------------------
+# REMAINING MISSING VALUES
+# ------------------------------------------------------------
+
+print("\n========== REMAINING MISSING VALUES ==========")
+
+remaining_missing = remaining_df.isnull().sum()
+remaining_missing = remaining_missing[remaining_missing > 0].sort_values(
+    ascending=False
+)
+
+print("Columns with missing values:", len(remaining_missing))
+print("Total missing values:", remaining_missing.sum())
+
+if len(remaining_missing) > 0:
+    display(remaining_missing)
+
+
+# ------------------------------------------------------------
+# CONSTANT COLUMNS
+# ------------------------------------------------------------
+
+print("\n========== CONSTANT COLUMNS ==========")
+
+feature_remaining = remaining_df.drop(columns=["Label"])
+
+constant_cols = [
+    col for col in feature_remaining.columns
+    if feature_remaining[col].nunique(dropna=False) <= 1
+]
+
+print("Number of constant feature columns:", len(constant_cols))
+
+if constant_cols:
+    print("\nConstant columns:")
+    for col in constant_cols:
+        print(" -", col)
+
+===== CELL 13 =====
+# ============================================================
+# COMPACT FEATURE SUMMARY
+# ============================================================
+
+# Work only with columns having <=95% missing values
+work_df = df.loc[:, df.isnull().mean() <= 0.95].copy()
+
+# Remove Label temporarily for feature analysis
+features = work_df.drop(columns=["Label"])
+
+# ------------------------------------------------------------
+# NUMERIC FEATURES
+# ------------------------------------------------------------
+
+numeric_cols = features.select_dtypes(include=[np.number]).columns
+
+# ------------------------------------------------------------
+# CATEGORICAL FEATURES
+# ------------------------------------------------------------
+
+categorical_cols = features.select_dtypes(
+    exclude=[np.number]
+).columns
+
+print("========== FEATURE SUMMARY ==========")
+print("Total columns including Label:", len(work_df.columns))
+print("Total features:", len(features.columns))
+
+print("\nNumeric features:", len(numeric_cols))
+print("Categorical features:", len(categorical_cols))
+
+print("\n========== CATEGORICAL FEATURES ==========")
+
+for col in categorical_cols:
+    print(
+        f"{col} | "
+        f"unique={features[col].nunique(dropna=True)} | "
+        f"missing={features[col].isna().sum()}"
+    )
+
+print("\n========== NUMERIC MISSINGNESS SUMMARY ==========")
+
+numeric_missing = features[numeric_cols].isnull().sum()
+
+print("Numeric columns with missing values:",
+      (numeric_missing > 0).sum())
+
+print("Total missing numeric values:",
+      numeric_missing.sum())
+
+print("\n========== NUMERIC UNIQUE VALUES ==========")
+
+unique_counts = features[numeric_cols].nunique(dropna=True)
+
+print("Numeric columns with <=1 unique value:",
+      (unique_counts <= 1).sum())
+
+print("Numeric columns with <=2 unique values:",
+      (unique_counts <= 2).sum())
+
+print("Numeric columns with <=5 unique values:",
+      (unique_counts <= 5).sum())
+
+print("\n========== ID ==========")
+
+if "Id" in features.columns:
+    print("Id unique values:", features["Id"].nunique())
+    print("Rows:", len(features))
+    print("Id is unique:", features["Id"].nunique() == len(features))
+
+===== CELL 14 =====
+
+# ============================================================
+# FINAL DATA CLEANING
+# ============================================================
+
+clean_df = df.copy()
+
+print("Original shape:", clean_df.shape)
+
+# ------------------------------------------------------------
+# 1. Separate target
+# ------------------------------------------------------------
+
+y = clean_df["Label"].copy()
+X = clean_df.drop(columns=["Label"]).copy()
+
+# ------------------------------------------------------------
+# 2. Remove columns with >95% missing values
+# ------------------------------------------------------------
+
+missing_ratio = X.isnull().mean()
+
+high_missing_cols = missing_ratio[missing_ratio > 0.95].index
+
+print("\nColumns removed due to >95% missing:",
+      len(high_missing_cols))
+
+X = X.drop(columns=high_missing_cols)
+
+print("Shape after high-missing removal:", X.shape)
+
+# ------------------------------------------------------------
+# 3. Remove constant columns
+# ------------------------------------------------------------
+
+constant_cols = [
+    col for col in X.columns
+    if X[col].nunique(dropna=False) <= 1
+]
+
+print("\nConstant columns removed:", len(constant_cols))
+
+X = X.drop(columns=constant_cols)
+
+print("Shape after constant-column removal:", X.shape)
+
+# ------------------------------------------------------------
+# 4. Remove unique ID
+# ------------------------------------------------------------
+
+if "Id" in X.columns:
+    print("\nRemoving Id column...")
+    print("Unique Id values:", X["Id"].nunique())
+    print("Rows:", len(X))
+
+    X = X.drop(columns=["Id"])
+
+print("Shape after Id removal:", X.shape)
+
+# ------------------------------------------------------------
+# 5. Identify categorical columns
+# ------------------------------------------------------------
+
+categorical_cols = X.select_dtypes(
+    exclude=[np.number]
+).columns.tolist()
+
+numeric_cols = X.select_dtypes(
+    include=[np.number]
+).columns.tolist()
+
+print("\nCategorical columns remaining:", len(categorical_cols))
+print(categorical_cols)
+
+print("\nNumeric columns remaining:", len(numeric_cols))
+
+# ------------------------------------------------------------
+# 6. Handle categorical columns
+# ------------------------------------------------------------
+
+for col in categorical_cols:
+    # Fill missing categorical values
+    X[col] = X[col].fillna("Unknown")
+
+# One-hot encode categorical variables
+if len(categorical_cols) > 0:
+    X = pd.get_dummies(
+        X,
+        columns=categorical_cols,
+        drop_first=True,
+        dtype=int
+    )
+
+# ------------------------------------------------------------
+# 7. Convert everything to numeric
+# ------------------------------------------------------------
+
+X = X.apply(pd.to_numeric, errors="coerce")
+
+# ------------------------------------------------------------
+# 8. Replace infinite values
+# ------------------------------------------------------------
+
+X = X.replace([np.inf, -np.inf], np.nan)
+
+# ------------------------------------------------------------
+# 9. Handle remaining missing values
+# ------------------------------------------------------------
+
+remaining_missing = X.isnull().sum().sum()
+
+print("\nMissing values before imputation:",
+      remaining_missing)
+
+if remaining_missing > 0:
+    # Median imputation for numeric features
+    X = X.fillna(X.median(numeric_only=True))
+
+# Safety check
+remaining_missing_after = X.isnull().sum().sum()
+
+print("Missing values after imputation:",
+      remaining_missing_after)
+
+# ------------------------------------------------------------
+# 10. Final dataset
+# ------------------------------------------------------------
+
+cleaned_df = X.copy()
+cleaned_df["Label"] = y.values
+
+print("\n========== FINAL DATASET ==========")
+print("Final shape:", cleaned_df.shape)
+
+print("\nLabel distribution:")
+print(cleaned_df["Label"].value_counts())
+
+print("\nRemaining missing values:",
+      cleaned_df.isnull().sum().sum())
+
+print("\nRemaining infinite values:",
+      np.isinf(
+          cleaned_df.drop(columns=["Label"]).select_dtypes(
+              include=[np.number]
+          )
+      ).sum().sum())
+
+print("\nNumeric columns:",
+      len(cleaned_df.drop(columns=["Label"]).select_dtypes(
+          include=[np.number]
+      ).columns))
+
+print("\nData types:")
+print(cleaned_df.dtypes.value_counts())
+
+===== CELL 15 =====
+# ============================================================
+# FINAL PREPROCESSING VERIFICATION
+# ============================================================
+
+print("========== FINAL VERIFICATION ==========")
+
+print("Final shape:", cleaned_df.shape)
+
+print("\nLabel distribution:")
+print(cleaned_df["Label"].value_counts())
+
+print("\nLabel percentages:")
+print(cleaned_df["Label"].value_counts(normalize=True) * 100)
+
+print("\nMissing values:")
+print(cleaned_df.isnull().sum().sum())
+
+print("\nDuplicate rows:")
+print(cleaned_df.duplicated().sum())
+
+print("\nFeature count:")
+print(cleaned_df.drop(columns=["Label"]).shape[1])
+
+print("\nNon-numeric columns:")
+print(
+    cleaned_df.drop(columns=["Label"])
+    .select_dtypes(exclude=[np.number])
+    .columns.tolist()
+)
+
+print("\nConstant features:")
+print(
+    (
+        cleaned_df.drop(columns=["Label"])
+        .nunique(dropna=False) <= 1
+    ).sum()
+)
+
+===== CELL 16 =====
+# ============================================================
+# FINAL POST-IMPUTATION CLEANUP
+# ============================================================
+
+print("Before final cleanup:")
+print("Shape:", cleaned_df.shape)
+
+# ------------------------------------------------------------
+# 1. Remove constant features AFTER imputation
+# ------------------------------------------------------------
+
+feature_cols = cleaned_df.drop(columns=["Label"]).columns
+
+final_constant_cols = [
+    col for col in feature_cols
+    if cleaned_df[col].nunique(dropna=False) <= 1
+]
+
+print("\nConstant features to remove:", len(final_constant_cols))
+
+cleaned_df = cleaned_df.drop(columns=final_constant_cols)
+
+print("Shape after removing constant features:",
+      cleaned_df.shape)
+
+# ------------------------------------------------------------
+# 2. Remove exact duplicate observations
+# ------------------------------------------------------------
+
+duplicates_before = cleaned_df.duplicated().sum()
+
+print("\nDuplicate rows to remove:", duplicates_before)
+
+cleaned_df = cleaned_df.drop_duplicates().reset_index(drop=True)
+
+print("Shape after removing duplicates:",
+      cleaned_df.shape)
+
+# ------------------------------------------------------------
+# 3. Final safety checks
+# ------------------------------------------------------------
+
+X_final = cleaned_df.drop(columns=["Label"])
+y_final = cleaned_df["Label"]
+
+print("\n========== FINAL CLEAN DATASET ==========")
+
+print("Final shape:", cleaned_df.shape)
+print("Final feature count:", X_final.shape[1])
+
+print("\nLabel distribution:")
+print(y_final.value_counts())
+
+print("\nLabel percentages:")
+print(y_final.value_counts(normalize=True) * 100)
+
+print("\nMissing values:", cleaned_df.isnull().sum().sum())
+
+print("Duplicate rows:", cleaned_df.duplicated().sum())
+
+print("Non-numeric features:",
+      len(X_final.select_dtypes(exclude=[np.number]).columns))
+
+print("Constant features:",
+      sum(X_final.nunique(dropna=False) <= 1))
+
+print("Infinite values:",
+      np.isinf(X_final.to_numpy()).sum())
+
+===== CELL 17 =====
+# ============================================================
+# SAVE FINAL CLEANED DATASET
+# ============================================================
+
+output_path = "../data/processed/cleaned_dataset_v2.csv"
+
+cleaned_df.to_csv(output_path, index=False)
+
+print("Cleaned dataset saved successfully!")
+print("Path:", output_path)
+print("Shape:", cleaned_df.shape)
+print("Features:", cleaned_df.shape[1] - 1)
+
+===== CELL 18 =====
+# ============================================================
+# STANDARD TRAIN / VALIDATION / TEST SPLIT
+# ============================================================
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import pandas as pd
+import numpy as np
+
+# ------------------------------------------------------------
+# Load final cleaned dataset
+# ------------------------------------------------------------
+
+dataset_path = "../data/processed/cleaned_dataset_v2.csv"
+
+data = pd.read_csv(dataset_path)
+
+X = data.drop(columns=["Label"])
+y = data["Label"]
+
+print("Dataset shape:", data.shape)
+print("Feature shape:", X.shape)
+print("Label shape:", y.shape)
+
+# ------------------------------------------------------------
+# 80% Train / 20% Temporary
+# ------------------------------------------------------------
+
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y
+)
+
+# ------------------------------------------------------------
+# 10% Validation / 10% Test
+# ------------------------------------------------------------
+
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp,
+    y_temp,
+    test_size=0.50,
+    random_state=42,
+    stratify=y_temp
+)
+
+# ------------------------------------------------------------
+# Display split sizes
+# ------------------------------------------------------------
+
+print("\n========== DATA SPLIT ==========")
+print("Training:", X_train.shape)
+print("Validation:", X_val.shape)
+print("Testing:", X_test.shape)
+
+print("\n========== CLASS DISTRIBUTION ==========")
+
+print("Train:")
+print(y_train.value_counts())
+
+print("\nValidation:")
+print(y_val.value_counts())
+
+print("\nTest:")
+print(y_test.value_counts())
+
+# ------------------------------------------------------------
+# Standardization
+# IMPORTANT: Fit ONLY on training data
+# ------------------------------------------------------------
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_val_scaled = scaler.transform(X_val)
+X_test_scaled = scaler.transform(X_test)
+
+print("\n========== SCALING ==========")
+print("X_train_scaled:", X_train_scaled.shape)
+print("X_val_scaled:", X_val_scaled.shape)
+print("X_test_scaled:", X_test_scaled.shape)
+
+print("\nScaler fitted ONLY on training data.")
+
+===== CELL 19 =====
+# ============================================================
+# SAVE SCALER AND SPLIT DATA
+# ============================================================
+
+import os
+import joblib
+
+models_path = "../models"
+os.makedirs(models_path, exist_ok=True)
+
+# Save scaler
+scaler_path = os.path.join(models_path, "scaler_v2.pkl")
+joblib.dump(scaler, scaler_path)
+
+print("Scaler saved:", scaler_path)
+
+# Save feature names
+feature_names_path = os.path.join(
+    models_path,
+    "feature_names_v2.pkl"
+)
+
+joblib.dump(
+    X.columns.tolist(),
+    feature_names_path
+)
+
+print("Feature names saved:", feature_names_path)
+
+print("\n========== PREPROCESSING LOCKED ==========")
+print("Dataset: cleaned_dataset_v2.csv")
+print("Features:", X.shape[1])
+print("Train:", X_train_scaled.shape)
+print("Validation:", X_val_scaled.shape)
+print("Test:", X_test_scaled.shape)
+print("Random state: 42")
+print("Scaling: StandardScaler")
+
+===== CELL 20 =====
+# ============================================================
+# PRINT ALL CODE CELLS FROM THIS NOTEBOOK
+# ============================================================
+
+import json
+from pathlib import Path
+
+# Jupyter stores the current notebook as an .ipynb file.
+# Change this path only if your notebook is stored elsewhere.
+notebook_path = Path("01_Data_Collection_Preprocessing.ipynb")
+
+if not notebook_path.exists():
+    # Try the notebooks folder from the current working directory
+    notebook_path = Path.cwd() / "01_Data_Collection_Preprocessing.ipynb"
+
+if not notebook_path.exists():
+    print("Notebook file not found.")
+    print("Current working directory:")
+    print(Path.cwd())
+else:
+    with open(notebook_path, "r", encoding="utf-8") as f:
+        notebook = json.load(f)
+
+    print("=" * 100)
+    print("COMPLETE CODE FROM 01_Data_Collection_Preprocessing.ipynb")
+    print("=" * 100)
+
+    code_cell_number = 0
+
+    for cell_number, cell in enumerate(notebook["cells"], start=1):
+
+        if cell.get("cell_type") == "code":
+
+            code_cell_number += 1
+
+            source = cell.get("source", [])
+
+            # Convert source list to text
+            if isinstance(source, list):
+                source = "".join(source)
+
+            print("\n")
+            print("=" * 100)
+            print(f"CELL {code_cell_number}  |  NOTEBOOK CELL INDEX: {cell_number}")
+            print("=" * 100)
+            print(source)
+
+    print("\n")
+    print("=" * 100)
+    print(f"TOTAL CODE CELLS: {code_cell_number}")
+    print("=" * 100)

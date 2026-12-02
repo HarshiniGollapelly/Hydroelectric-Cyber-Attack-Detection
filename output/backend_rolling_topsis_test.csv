@@ -1,0 +1,3 @@
+observation_count,status,selected_model,topsis_score,LSTM Baseline_score,LSTM Baseline_rank,LSTM + GRU + EO_score,LSTM + GRU + EO_rank,LSTM + EO_score,LSTM + EO_rank,LSTM + GRU_score,LSTM + GRU_rank
+500,UPDATED,LSTM Baseline,0.977810139698216,0.977810139698216,1.0,0.9525651428173558,2.0,0.6932987922229484,3.0,0.01247748975497258,4.0
+1000,SKIPPED_ONE_CLASS,LSTM Baseline,0.977810139698216,,,,,,,,

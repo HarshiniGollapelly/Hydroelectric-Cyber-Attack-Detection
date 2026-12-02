@@ -1,0 +1,2 @@
+model_name,probability,threshold,prediction,classification,severity,status
+LSTM + EO,6.5845088101923466e-06,0.5,0,Normal,Low,No attack indication from the selected model at the configured classification threshold.

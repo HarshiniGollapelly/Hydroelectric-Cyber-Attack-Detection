@@ -1,0 +1,16 @@
+category,condition,recommendation,severity,retrieval_score
+Current,Abnormal current variation,Verify AC current against expected operating limits and inspect for abnormal load or equipment behavior.,Medium,3.597739657143682
+Power,Abnormal apparent power,Compare apparent power with expected operating limits and inspect the associated electrical measurements.,Medium,1.689828124232149
+Power,Abnormal active power,Verify active power against the expected operating state and investigate unexpected changes.,Medium,1.426923076923077
+Capacity,Current rating anomaly,Compare measured current with the rated current limit and inspect protection status for abnormal conditions.,High,1.3267857142857142
+Capacity,Apparent power capacity anomaly,Compare apparent power with equipment capacity limits and investigate unexpected excursions.,Medium,1.3267857142857142
+Capacity,Reactive power injection anomaly,Verify reactive-power injection limits and inspect reactive-power control behavior.,Medium,1.3267857142857142
+Capacity,Reactive power capacity anomaly,Verify reactive-power capability settings and compare the observed operating condition with expected limits.,Medium,1.3267857142857142
+Capacity,Active power capacity anomaly,Compare active power with the expected maximum capability and investigate unexpected excursions.,Medium,1.3267857142857142
+Capacity,Active power rating anomaly,Verify active power against the rated limit and inspect the associated equipment operating state.,High,1.3267857142857142
+Capacity,Reactive power injection rating anomaly,Verify reactive power against the rated injection capability and inspect reactive-power control behavior.,Medium,1.3267857142857142
+ReactivePower,Abnormal reactive power,Verify reactive power against expected operating limits and inspect voltage and reactive-power control behavior.,Medium,0.8162170131210378
+Current,Abnormal phase measurement,Inspect the corresponding phase measurements and verify equipment operating conditions.,Medium,0.1111111111111111
+Current,Abnormal phase current,Check phase current balance and verify the associated electrical equipment and protection status.,Medium,0.09090909090909091
+Temperature,Abnormal ambient temperature,Check ambient temperature and verify that operating conditions remain within the equipment's expected range.,Medium,0.06666666666666667
+Control,Reactive power control anomaly,Verify reactive-power control settings and confirm that configured control behavior matches the expected operating mode.,High,0.05263157894736842

@@ -1,0 +1,35 @@
+CSV-SPECIFIC LSTM + TOPSIS SUMMARY
+============================================================
+
+Input CSV: dataset2_100k.csv
+Sequence length: 10
+Feature count: 260
+Models evaluated: 4 saved LSTM models
+Retraining: NO
+DDPG used: NO
+Threshold: 0.50
+TOPSIS weights: Equal (1/7 each)
+TOPSIS criteria: All seven metrics are benefit criteria
+TOPSIS source: CURRENT CSV ONLY
+
+SEVEN METRICS
+------------------------------------------------------------
+          Model  Accuracy  Precision   Recall       F1  Specificity      MCC  ROC-AUC
+  LSTM Baseline  0.897351   0.931900 0.857334 0.893063      0.93736 0.797256 0.972097
+      LSTM + EO  0.923413   0.992187 0.853534 0.917652      0.99328 0.855215 0.993330
+     LSTM + GRU  0.854307   0.992246 0.714169 0.830549      0.99442 0.738184 0.977999
+LSTM + GRU + EO  0.898861   0.998126 0.799204 0.887657      0.99850 0.814046 0.990260
+
+TOPSIS RANKING
+------------------------------------------------------------
+          Model  TOPSIS Score  Rank
+      LSTM + EO      0.966858     1
+LSTM + GRU + EO      0.656360     2
+  LSTM Baseline      0.625889     3
+     LSTM + GRU      0.244821     4
+
+CSV-SPECIFIC WINNER
+------------------------------------------------------------
+Model: LSTM + EO
+TOPSIS Score: 0.966858
+Rank: 1

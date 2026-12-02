@@ -1,0 +1,11 @@
+rank,feature
+1,DERCapacity[0].VarMaxAbs
+2,DERCapacity[0].VarMaxInj
+3,DERCapacity[0].VAMax
+4,DERMeasureAC[0].W
+5,DERMeasureAC[0].VA
+6,DERCapacity[0].AMaxRtg
+7,DERCapacity[0].WMax
+8,DERCapacity[0].WMaxRtg
+9,DERMeasureAC[0].A
+10,DERCapacity[0].VarMaxInjRtg
